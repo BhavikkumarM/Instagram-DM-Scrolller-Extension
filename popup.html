@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>IG DM Scroller</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"></div>
+      <h1>IG DM Scroller</h1>
+    </div>
+    
+    <div class="content">
+      <div class="action-buttons">
+        <button id="action-btn" class="primary-btn">Start Scrolling</button>
+        <button id="pause-btn" class="warning-btn" style="display: none;">Pause</button>
+        <button id="stop-btn" class="stop-btn" style="display: none;">Stop</button>
+      </div>
+      
+      <div class="status-box">
+        <div id="status-text">Ready</div>
+        <div class="loading-dots" id="loading-dots" style="display: none;">
+          <div></div><div></div><div></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      Open a DM conversation first
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
