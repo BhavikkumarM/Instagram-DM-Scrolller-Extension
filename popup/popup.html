@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IG DM Scroller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrap">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 26L8 18H13V6H19V18H24L16 26Z" fill="white" transform="rotate(180 16 16)"/>
+          <path d="M16 20L9 13H13.5V6H18.5V13H23L16 20Z" fill="rgba(255,255,255,0.55)" transform="rotate(180 16 16) translate(0, 4)"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="title">IG DM Scroller</h1>
+        <p class="subtitle">Scroll to first message</p>
+      </div>
+    </header>
+
+    <!-- Status Card -->
+    <div class="status-card" id="status-card">
+      <div class="status-icon-wrap" id="status-icon-wrap">
+        <!-- idle -->
+        <svg id="icon-idle" class="status-icon" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M12 8v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <!-- running (spinner) -->
+        <svg id="icon-running" class="status-icon spin hidden" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="28 56"/>
+        </svg>
+        <!-- done -->
+        <svg id="icon-done" class="status-icon hidden" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.15"/>
+          <path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- error -->
+        <svg id="icon-error" class="status-icon hidden" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.15"/>
+          <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <!-- paused -->
+        <svg id="icon-paused" class="status-icon hidden" viewBox="0 0 24 24" fill="none">
+          <rect x="7" y="6" width="3" height="12" rx="1.5" fill="currentColor"/>
+          <rect x="14" y="6" width="3" height="12" rx="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="status-text" id="status-text">Ready to scroll</p>
+      <p class="status-sub" id="status-sub">Open a DM conversation first</p>
+
+      <!-- Progress Bar -->
+      <div class="progress-track" id="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+      <!-- IDLE state -->
+      <div id="controls-idle" class="controls-group">
+        <button class="btn btn-primary" id="btn-start">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 3l12 7-12 7V3z" fill="currentColor"/></svg>
+          Start Scrolling
+        </button>
+      </div>
+
+      <!-- RUNNING state -->
+      <div id="controls-running" class="controls-group hidden">
+        <button class="btn btn-warning" id="btn-pause">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="5" y="3" width="4" height="14" rx="2" fill="currentColor"/><rect x="11" y="3" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          Pause
+        </button>
+        <button class="btn btn-danger" id="btn-stop">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="4" width="12" height="12" rx="2" fill="currentColor"/></svg>
+          Stop
+        </button>
+      </div>
+
+      <!-- PAUSED state -->
+      <div id="controls-paused" class="controls-group hidden">
+        <button class="btn btn-success" id="btn-resume">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 3l12 7-12 7V3z" fill="currentColor"/></svg>
+          Resume
+        </button>
+        <button class="btn btn-danger" id="btn-stop-paused">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="4" width="12" height="12" rx="2" fill="currentColor"/></svg>
+          Stop
+        </button>
+      </div>
+
+      <!-- DONE / ERROR state -->
+      <div id="controls-done" class="controls-group hidden">
+        <button class="btn btn-primary" id="btn-restart">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 3l12 7-12 7V3z" fill="currentColor"/></svg>
+          Scroll Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer tip -->
+    <p class="tip" id="tip">Navigate to a DM conversation on Instagram, then click Start.</p>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
